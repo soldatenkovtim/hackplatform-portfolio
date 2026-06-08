@@ -1,10 +1,10 @@
 import type { Competition } from '../types'
 import { DEFAULT_TRADING_RULES_SECTIONS } from './default-rules-sections'
 
-/** Соревнование «Ручной и Алго трейдинг» — основное избранное. */
+/** Featured competition: Manual and Algo Trading. */
 export const MANUAL_ALGO_TRADING_ID = 'manual-algo-trading'
 
-/** Старый id из Figma-макета — редирект на актуальное соревнование. */
+/** Legacy Figma showcase id — redirects to the current competition. */
 export const LEGACY_SHOWCASE_ID = 'figma-featured-trader-diary'
 
 export const DEFAULT_FEATURED_CARD_BG = '/competitions/featured-card-bg.png'
@@ -13,42 +13,42 @@ export const manualAlgoTradingSeed: Competition = {
   id: MANUAL_ALGO_TRADING_ID,
   slug: 'manual-algo-trading',
   showOnHomepage: true,
-  title: 'Ручной и Алго трейдинг',
+  title: 'Manual and Algo Trading',
   shortDescription:
-    'Соревнование для ручных и алго трейдеров на российских и американских рынках',
+    'A competition for manual and algo traders on Russian and US markets',
   description:
-    'Проверьте новый сервис HackPlatformа в реальных сценариях: от поиска точки входа до анализа сделок и контроля рисков.\n\n' +
-    'Соревнование для ручных и алгоритмических трейдеров на российских и американских рынках. ' +
-    'Участники демонстрируют стратегии, управление рисками и качество исполнения.',
+    'Test the new HackPlatform service in real scenarios: from finding entry points to analyzing trades and managing risk.\n\n' +
+    'A competition for manual and algorithmic traders on Russian and US markets. ' +
+    'Participants demonstrate strategies, risk management, and execution quality.',
   status: 'open',
   theme: 'Analytics',
   level: 'intermediate',
   startDate: '2026-05-11T00:00:00',
   endDate: '2026-06-11T23:59:59',
-  organizer: 'HackPlatform Коллаб',
-  prize: '500 000 рублей',
+  organizer: 'HackPlatform Collab',
+  prize: '500,000 RUB equivalent',
   participantsCount: 0,
   isHiring: true,
   category: 'featured',
   featuredCardImageUrl: DEFAULT_FEATURED_CARD_BG,
   imageUrl: DEFAULT_FEATURED_CARD_BG,
-  tags: ['трейдинг', 'алготрейдинг', 'ручной трейдинг', 'HackPlatform'],
+  tags: ['trading', 'algo trading', 'manual trading', 'HackPlatform'],
   scoringMode: 'profit_loss',
   registrationCriteria: [
     {
       id: 'market',
-      label: 'Выберите предпочитаемый рынок',
+      label: 'Choose your preferred market',
       options: [
-        { id: 'ru', label: 'Российский рынок (Acme Exchange)' },
-        { id: 'us', label: 'Американский рынок' },
+        { id: 'ru', label: 'Russian market (Acme Exchange)' },
+        { id: 'us', label: 'US market' },
       ],
     },
     {
       id: 'style',
-      label: 'Ваш стиль торговли',
+      label: 'Your trading style',
       options: [
-        { id: 'manual', label: 'Ручной трейдинг' },
-        { id: 'algo', label: 'Алготрейдинг' },
+        { id: 'manual', label: 'Manual trading' },
+        { id: 'algo', label: 'Algo trading' },
       ],
     },
   ],

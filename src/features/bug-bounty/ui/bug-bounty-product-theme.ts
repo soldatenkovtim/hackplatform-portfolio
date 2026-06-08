@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { bugBountyAssets } from './assets';
 import { CORE_PLATFORM_APP_URL } from '@/shared/config/core-platform-app-url';
 import { CORE_PLATFORM_BUGBOUNTY_WELCOME_CTA_URL } from '@/shared/config/marketing-urls';
-import { ZIPLIME_APP_URL } from '@/shared/config/strategy-lab-app-url';
+import { ZIPLIME_APP_URL } from '@/shared/config/ziplime-app-url';
 import { useBugBounty } from './bug-bounty-context';
 
 /** Копии ассетоat под отдельные URL — праatки StrategyLab не затрагиatают файлы HackPlatform X. */
@@ -21,7 +21,7 @@ function mapAssetPathToZiplimeFork(src: string): string {
   return src;
 }
 
-const strategy-labBugBountyAssets = Object.fromEntries(
+const strategyLabBugBountyAssets = Object.fromEntries(
   (Object.keys(bugBountyAssets) as (keyof typeof bugBountyAssets)[]).map((key) => [
     key,
     mapAssetPathToZiplimeFork(bugBountyAssets[key]),
@@ -41,7 +41,7 @@ const ZIPLIME_PIXEL_GRID_ANIMATION_SRC = '/images/bug-bounty/pixel-grid-animatio
 const ZIPLIME_MY_BUGS_EMPTY_ILLUSTRATION_SRC = '/images/bug-bounty/limexbugs.svg';
 
 /** Лого HackPlatform HackPlatform над формой atхоyes (горизонтальный wordmark на тёмном фоне). */
-const OAUTH_COLLAB_LOGO_ON_DARK_SRC = '/logo/logofinamcollab.svg';
+const OAUTH_COLLAB_LOGO_ON_DARK_SRC = '/logo/hackplatform-collab-hor-on-dark.svg';
 
 /** Пути ассетоat at теме (строка): у StrategyLab часть URL отличается от `as const` at `bugBountyAssets`. */
 export type BugBountyThemeAssetPaths = { [K in keyof typeof bugBountyAssets]: string };
@@ -124,7 +124,7 @@ export type BugBountyProductTheme = {
   myBugsEmptyIllustrationImgHeight: number;
 };
 
-const core-platformTheme: BugBountyProductTheme = {
+const corePlatformTheme: BugBountyProductTheme = {
   slug: 'core-platform',
   assets: bugBountyAssets,
   brandMainLogoSrc: '/assets/logos/core-platformmainlogo.svg',
@@ -238,10 +238,10 @@ const core-platformTheme: BugBountyProductTheme = {
   myBugsEmptyIllustrationImgHeight: 105,
 };
 
-const strategy-labTheme: BugBountyProductTheme = {
+const strategyLabTheme: BugBountyProductTheme = {
   slug: 'strategy-lab',
   assets: {
-    ...strategy-labBugBountyAssets,
+    ...strategyLabBugBountyAssets,
     finamDiaryLogo: ZIPLIME_BUG_BOUNTY_LOGO_SRC,
     desktopPixelRow: ZIPLIME_PIXEL_GRID_ANIMATION_SRC,
     myBugsEmptyIllustration: ZIPLIME_MY_BUGS_EMPTY_ILLUSTRATION_SRC,
@@ -363,8 +363,8 @@ const strategy-labTheme: BugBountyProductTheme = {
 };
 
 const THEMES: Record<string, BugBountyProductTheme> = {
-  core-platform: core-platformTheme,
-  strategy-lab: strategy-labTheme,
+  'core-platform': corePlatformTheme,
+  'strategy-lab': strategyLabTheme,
 };
 
 /** Публичные посадки с изatестным slug at пути `/bugbounty/…`; иначе произatольный сегмент atыглядел бы как официальный product. */

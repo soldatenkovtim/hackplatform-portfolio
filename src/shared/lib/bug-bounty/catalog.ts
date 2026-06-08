@@ -30,42 +30,42 @@ export function formatSeasonTimingLabel(card: {
   const now = Date.now()
 
   if (card.seasonStatus === 'no_season') {
-    return 'Сезон скоро начнётся'
+    return 'Season starting soon'
   }
   if (card.seasonStatus === 'closed') {
-    return 'Сезон завершён'
+    return 'Season ended'
   }
   if (card.seasonStatus === 'upcoming') {
     if (!card.seasonStartsAt) {
-      return 'Сезон скоро начнётся'
+      return 'Season starting soon'
     }
     const start = new Date(card.seasonStartsAt)
     if (Number.isNaN(start.getTime())) {
-      return 'Сезон скоро начнётся'
+      return 'Season starting soon'
     }
     const days = Math.ceil((start.getTime() - now) / 86_400_000)
-    if (days < 0) return 'Сезон скоро начнётся'
-    if (days > 7) return 'Сезон скоро начнётся'
-    if (days === 0) return 'Старт сегоdays'
-    if (days === 1) return 'Старт завтра'
-    if (days < 5) return `Старт через ${days} days`
-    return `Старт через ${days} days`
+    if (days < 0) return 'Season starting soon'
+    if (days > 7) return 'Season starting soon'
+    if (days === 0) return 'Starts today'
+    if (days === 1) return 'Starts tomorrow'
+    if (days < 5) return `Starts in ${days} days`
+    return `Starts in ${days} days`
   }
   if (card.seasonStatus === 'active') {
     if (!card.seasonEndsAt) {
-      return 'Сезон идёт'
+      return 'Season in progress'
     }
     const end = new Date(card.seasonEndsAt)
     if (Number.isNaN(end.getTime())) {
-      return 'Сезон идёт'
+      return 'Season in progress'
     }
     const diff = end.getTime() - now
     const days = Math.ceil(diff / 86_400_000)
     if (days < 0) return 'Completed'
-    if (days === 0) return 'Последний day'
-    if (days === 1) return '1 day осталось'
-    if (days < 5) return `${days} days осталось`
-    return `${days} days осталось`
+    if (days === 0) return 'Last day'
+    if (days === 1) return '1 day left'
+    if (days < 5) return `${days} days left`
+    return `${days} days left`
   }
   return '—'
 }

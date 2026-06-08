@@ -458,7 +458,7 @@ export function AdminCompetitionsTab() {
           <p className="text-sm text-zinc-500">Loading…</p>
         ) : participants.length === 0 ? (
           <p className="text-sm text-zinc-500">
-            No applications yet. Participants appear after "Participate" on the competition card.
+            No applications yet. Participants appear after &quot;Participate&quot; on the competition card.
           </p>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-zinc-800">
@@ -854,7 +854,7 @@ export function AdminCompetitionsTab() {
           </DialogHeader>
           {designers.length === 0 ? (
             <p className="text-sm text-zinc-500">
-              No designer accounts. Create one in Admins tab → type "Designer".
+              No designer accounts. Create one in Admins tab → type &quot;Designer&quot;.
             </p>
           ) : (
             <select

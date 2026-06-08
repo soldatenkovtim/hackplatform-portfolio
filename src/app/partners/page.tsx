@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { Inter_Tight } from '@/shared/lib/app-fonts'
-import { scrollToPartnershipSection } from '@/shared/lib/partnership-section'
+import { scrollToPartnershipSection, PARTNERSHIP_SECTION_ID } from '@/shared/lib/partnership-section'
 import { PartnersHero, PartnershipForm, Partners } from '@/widgets'
 import { ScrollReveal } from '@/shared/ui'
 import { PartnershipScrollButton } from '@/shared/ui/partnership-scroll-button'
@@ -45,7 +45,7 @@ const partnerSteps: {
 
 export default function PartnersPage() {
   useEffect(() => {
-    if (window.location.hash === '#sotrudnichestvo') {
+    if (window.location.hash === `#${PARTNERSHIP_SECTION_ID}`) {
       scrollToPartnershipSection()
     }
   }, [])

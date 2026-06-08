@@ -9,6 +9,7 @@ import { getDaysRemaining } from '../lib/competition-dates'
 import {
   formatDaysLeftLabel,
   formatPrizeLabel,
+  formatParticipantsLabel,
 } from '../lib/competition-labels'
 import { getFeaturedMobilePosterUrl } from '../lib/featured-card-media'
 import { getCompetitionPath } from '../lib/competition-slug'
@@ -29,7 +30,7 @@ export function FeaturedCompetitionCard({
 }: FeaturedCompetitionCardProps) {
   const daysRemaining = getDaysRemaining(competition.endDate)
   const daysLeftLabel = formatDaysLeftLabel(competition.endDate)
-  const participantsLabel = `${competition.participantsCount ?? 0} Участников`
+  const participantsLabel = formatParticipantsLabel(competition.participantsCount ?? 0)
   const prizeLabel = formatPrizeLabel(competition.prize)
   const cardBg = getCompetitionSlotImageUrl(competition, desktopImageSlot)
   const mobilePosterUrl = getFeaturedMobilePosterUrl(competition)
@@ -78,7 +79,7 @@ export function FeaturedCompetitionCard({
                 {showHiring ? (
                   <div className="meta-item meta-item-hiring">
                     <img src="/new-icons/magnifying-glass.svg" alt="" className="meta-icon" />
-                    <span>Команда ищет сотрудника</span>
+                    <span>Team is hiring</span>
                   </div>
                 ) : null}
               </div>
@@ -87,7 +88,7 @@ export function FeaturedCompetitionCard({
 
           <div className="featured-card-action">
             <span className="featured-card-btn">
-              <span className="featured-card-btn-text">Узнать больше</span>
+              <span className="featured-card-btn-text">Learn more</span>
             </span>
           </div>
         </div>
@@ -129,7 +130,7 @@ export function FeaturedCompetitionCard({
         </div>
 
         <span className="featured-card-mobile-cta">
-          <span className="featured-card-mobile-cta-label">Посмотреть</span>
+          <span className="featured-card-mobile-cta-label">View details</span>
         </span>
       </div>
 

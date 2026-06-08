@@ -1,0 +1,17 @@
+<svg width="125" height="36" viewBox="0 0 125 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M36.4209 14.4834C36.4209 14.4834 34.4731 17.787 31.5088 20.0742C26.8846 23.6419 22.9323 23.6337 19.6504 26.4268C16.3685 29.2199 15.0479 32.1868 14.7373 33.542L10.9258 30.5771C11.2363 29.2219 12.557 26.255 15.8389 23.4619C19.1207 20.669 23.2885 20.94 27.6973 17.1094C32.0722 13.3081 32.6016 11.5462 32.6094 11.5195L36.4209 14.4834ZM33.7109 4.15039C33.7074 4.16484 32.01 11.016 25.918 15.8389C21.3389 19.4639 17.3424 19.3985 14.0605 22.1914C10.7786 24.9845 9.45803 27.9514 9.14746 29.3066L5.33594 26.3418C5.64651 24.9866 6.96711 22.0197 10.249 19.2266C13.5309 16.4338 17.6977 16.7046 22.1064 12.874C28.5405 7.2838 29.8994 1.18555 29.8994 1.18555L33.7109 4.15039ZM27.0195 2.96484C27.0077 3.00255 25.7246 7.05137 20.582 11.5195C16.1733 15.3499 12.0064 15.0791 8.72461 17.8721C5.4429 20.665 4.1222 23.631 3.81152 24.9863L0 22.0225C0.310568 20.6673 1.63118 17.7003 4.91309 14.9072C8.19494 12.1144 12.3618 12.3852 16.7705 8.55469C21.9372 4.06557 23.208 0 23.208 0L27.0195 2.96484Z" fill="url(#paint0_linear)"/>
+  <text x="41" y="19" fill="white" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="-0.03em">HackPlatform</text>
+  <text x="41" y="31" fill="url(#paint1_linear)" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="0.12em">COLLAB</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="29.4778" y1="0" x2="1.58352" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FEDA3B"/>
+      <stop offset="0.47" stop-color="#EF5541"/>
+      <stop offset="0.815" stop-color="#821EE0"/>
+      <stop offset="0.98" stop-color="#7F2A8A"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear" x1="41" y1="31" x2="88" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE479"/>
+      <stop offset="1" stop-color="#ED6B51"/>
+    </linearGradient>
+  </defs>
+</svg>

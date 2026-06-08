@@ -13,7 +13,7 @@ import { getKaggleSampleData } from './kaggle-sample-data'
  * Source: https://data.acme-exchange.com/products/algopack
  * Документация: https://acme-exchangealgo.github.io/
  */
-export const acme-exchangeSampleData = {
+export const acmeExchangeSampleData = {
   // Стандартные свечи OHLCV (Candles)
   candles: {
     columns: ['begin', 'end', 'open', 'high', 'low', 'close', 'volume', 'value'],
@@ -96,7 +96,7 @@ export const acme-exchangeSampleData = {
 }
 
 // Примеры API запросов для разных типов датасетов
-export const acme-exchangeApiExamples = {
+export const acmeExchangeApiExamples = {
   candles: {
     method: 'GET',
     endpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/candles.json',
@@ -183,18 +183,18 @@ export function getMoexDatasets(): Dataset[] {
  */
 export function getSampleData(datasetId: string): object | null {
   // Сначала проверяем Acme Exchange датасеты
-  const acme-exchangeDataMap: Record<string, object> = {
-    'acme-exchange-candles-1min': acme-exchangeSampleData.candles,
-    'acme-exchange-candles-1hour': acme-exchangeSampleData.candles,
-    'acme-exchange-candles-1day': acme-exchangeSampleData.candles,
-    'acme-exchange-orderbook': acme-exchangeSampleData.orderbook,
-    'acme-exchange-supercandles': acme-exchangeSampleData.superCandles,
-    'acme-exchange-trades': acme-exchangeSampleData.trades,
-    'acme-exchange-openinterest': acme-exchangeSampleData.openInterest,
+  const acmeExchangeDataMap: Record<string, object> = {
+    'acme-exchange-candles-1min': acmeExchangeSampleData.candles,
+    'acme-exchange-candles-1hour': acmeExchangeSampleData.candles,
+    'acme-exchange-candles-1day': acmeExchangeSampleData.candles,
+    'acme-exchange-orderbook': acmeExchangeSampleData.orderbook,
+    'acme-exchange-supercandles': acmeExchangeSampleData.superCandles,
+    'acme-exchange-trades': acmeExchangeSampleData.trades,
+    'acme-exchange-openinterest': acmeExchangeSampleData.openInterest,
   }
   
-  if (acme-exchangeDataMap[datasetId]) {
-    return acme-exchangeDataMap[datasetId]
+  if (acmeExchangeDataMap[datasetId]) {
+    return acmeExchangeDataMap[datasetId]
   }
   
   // Затем проверяем Kaggle датасеты
@@ -211,13 +211,13 @@ export function getSampleData(datasetId: string): object | null {
  */
 export function getApiExample(datasetId: string) {
   const exampleMap: Record<string, any> = {
-    'acme-exchange-candles-1min': acme-exchangeApiExamples.candles,
-    'acme-exchange-candles-1hour': acme-exchangeApiExamples.candles,
-    'acme-exchange-candles-1day': acme-exchangeApiExamples.candles,
-    'acme-exchange-orderbook': acme-exchangeApiExamples.orderbook,
-    'acme-exchange-supercandles': acme-exchangeApiExamples.superCandles,
-    'acme-exchange-trades': acme-exchangeApiExamples.trades,
-    'acme-exchange-openinterest': acme-exchangeApiExamples.openInterest,
+    'acme-exchange-candles-1min': acmeExchangeApiExamples.candles,
+    'acme-exchange-candles-1hour': acmeExchangeApiExamples.candles,
+    'acme-exchange-candles-1day': acmeExchangeApiExamples.candles,
+    'acme-exchange-orderbook': acmeExchangeApiExamples.orderbook,
+    'acme-exchange-supercandles': acmeExchangeApiExamples.superCandles,
+    'acme-exchange-trades': acmeExchangeApiExamples.trades,
+    'acme-exchange-openinterest': acmeExchangeApiExamples.openInterest,
   }
   
   return exampleMap[datasetId] || null

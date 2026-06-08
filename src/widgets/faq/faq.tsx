@@ -75,7 +75,7 @@ const faqItems: FAQItem[] = [
     answer: (
       <>
         If you represent a company and want to host a championship on our platform, contact us through the{' '}
-        <Link href="/partners#sotrudnichestvo" className="faq-answer__link">
+        <Link href="/partners#partnership" className="faq-answer__link">
           contact form
         </Link>
         . We will discuss partnership terms, prize pools, and help you run a competition that attracts talented specialists and lets you test your products.

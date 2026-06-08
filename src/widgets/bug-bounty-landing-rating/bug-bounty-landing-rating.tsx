@@ -170,7 +170,7 @@ export function BugBountyLandingRating() {
     shouldShowPinnedLeaderboardRow(Boolean(session?.user), mobPreviewWithYouFlag)
 
   const youDisplayName =
-    currentUser?.name?.trim() || session?.user?.name?.trim() || 'Вы'
+    currentUser?.name?.trim() || session?.user?.name?.trim() || 'You'
 
   return (
     <>
@@ -178,7 +178,7 @@ export function BugBountyLandingRating() {
       <section id="bug-bounty-rating" className={`mob-rating ${interTight.className}`}>
         <div className="mob-rating-gradient" aria-hidden />
 
-        <h2 className="mob-rating-title">Рейтинг охотников за багами</h2>
+        <h2 className="mob-rating-title">Bug hunter leaderboard</h2>
 
         <div className="mob-rating-products">
           {products.map((p) => (
@@ -195,9 +195,9 @@ export function BugBountyLandingRating() {
 
         <div className="mob-rating-content">
           <div className="mob-rating-table-header">
-            <span className="mob-th-position">Позиция</span>
-            <span className="mob-th-participant">Участник</span>
-            <span className="mob-th-score">Очки</span>
+            <span className="mob-th-position">Rank</span>
+            <span className="mob-th-participant">Participant</span>
+            <span className="mob-th-score">Points</span>
           </div>
 
           <div className="mob-rating-table-body">
@@ -227,7 +227,7 @@ export function BugBountyLandingRating() {
                         className={`mob-rating-cell-position${isCurrent ? ' mob-rating-cell-position--badge' : ''}`}
                       >
                         <span className="mob-rating-position-num">{user?.position ?? pos}</span>
-                        {isCurrent && <span className="mob-rating-you-badge">Вы</span>}
+                        {isCurrent && <span className="mob-rating-you-badge">You</span>}
                       </div>
                       <div className="mob-rating-cell-participant">
                         {user ? (
@@ -245,7 +245,7 @@ export function BugBountyLandingRating() {
                   <span className="mob-rating-position-num">
                     {formatPinnedLeaderboardPosition(currentUser?.position)}
                   </span>
-                  <span className="mob-rating-you-badge">Вы</span>
+                  <span className="mob-rating-you-badge">You</span>
                 </div>
                 <div className="mob-rating-cell-participant">
                   {currentUser ? (
@@ -269,7 +269,7 @@ export function BugBountyLandingRating() {
               className="mob-rating-full-btn"
               onClick={() => setShowFullTable((v) => !v)}
             >
-              {showFullTable ? 'Скрыть' : 'Вся таблица'}
+              {showFullTable ? 'Hide' : 'Full table'}
             </button>
           ) : null}
         </div>
@@ -542,7 +542,7 @@ export function BugBountyLandingRating() {
       <section className={`desk-rating ${interTight.className}`}>
         <div className="desk-rating-gradient" aria-hidden />
 
-        <h2 className="desk-rating-title">Рейтинг охотников за багами</h2>
+        <h2 className="desk-rating-title">Bug hunter leaderboard</h2>
 
         <div className="desk-rating-content">
           <div className="desk-rating-filters">
@@ -550,7 +550,7 @@ export function BugBountyLandingRating() {
               <Search size={24} />
               <input
                 type="text"
-                placeholder="Search по участнику"
+                placeholder="Search by participant"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -562,14 +562,14 @@ export function BugBountyLandingRating() {
                 onClick={() => setPeriodFilter('month')}
                 className={`desk-rating-period-btn ${periodFilter === 'month' ? 'active' : ''}`}
               >
-                За месяц
+                This month
               </button>
               <button
                 type="button"
                 onClick={() => setPeriodFilter('all')}
                 className={`desk-rating-period-btn ${periodFilter === 'all' ? 'active' : ''}`}
               >
-                За все время
+                All time
               </button>
             </div>
           </div>
@@ -591,9 +591,9 @@ export function BugBountyLandingRating() {
           </div>
 
           <div className="desk-rating-table-header">
-            <span className="desk-th-position">Позиция</span>
-            <span className="desk-th-participant">Участник</span>
-            <span className="desk-th-score">Очки</span>
+            <span className="desk-th-position">Rank</span>
+            <span className="desk-th-participant">Participant</span>
+            <span className="desk-th-score">Points</span>
           </div>
 
           <div className="desk-rating-table-body">
@@ -627,7 +627,7 @@ export function BugBountyLandingRating() {
                             <span className="desk-rating-position-num">{user.position ?? pos}</span>
                             {indicator}
                           </div>
-                          {isCurrent ? <span className="desk-rating-you-badge">Вы</span> : null}
+                          {isCurrent ? <span className="desk-rating-you-badge">You</span> : null}
                         </div>
                       </div>
                       <div className="desk-rating-cell-participant">
@@ -648,7 +648,7 @@ export function BugBountyLandingRating() {
                       </span>
                       {renderTopIndicator(currentUser?.position)}
                     </div>
-                    <span className="desk-rating-you-badge">Вы</span>
+                    <span className="desk-rating-you-badge">You</span>
                   </div>
                 </div>
                 <div className="desk-rating-cell-participant">
@@ -672,7 +672,7 @@ export function BugBountyLandingRating() {
 
           {canToggleFullTable ? (
             <button type="button" className="desk-rating-full-btn" onClick={() => setShowFullTable((v) => !v)}>
-              {showFullTable ? 'Скрыть' : 'Вся таблица'}
+              {showFullTable ? 'Hide' : 'Full table'}
             </button>
           ) : null}
         </div>

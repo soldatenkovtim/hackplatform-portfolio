@@ -101,7 +101,7 @@ export function getBugBountyPlatformAuthScopeStyle(): CSSProperties {
 
 /** Лого над формой atхоyes для любого productа багбаунти. */
 export const bugBountyPlatformAuthFormLogo = {
-  src: '/logo/logofinamcollab.svg',
+  src: '/logo/hackplatform-collab-hor-on-dark.svg',
   alt: 'HackPlatform Collab',
   wrapperClassName:
     'flex w-[128px] items-center justify-center pt-[3.227px] pr-[1.62px] pb-[0.94px] pl-[2px]',

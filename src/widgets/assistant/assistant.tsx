@@ -62,7 +62,7 @@ const faqData: FAQItem[] = [
     question: 'How do I become a championship partner?',
     answer: (
       <>
-        If you represent a company and want to host a championship on our platform, contact us through the {createLink('/partners#sotrudnichestvo', 'contact form')}. We will discuss partnership terms, prize pools, and help you run a competition that attracts talented specialists and lets you test your products.
+        If you represent a company and want to host a championship on our platform, contact us through the {createLink('/partners#partnership', 'contact form')}. We will discuss partnership terms, prize pools, and help you run a competition that attracts talented specialists and lets you test your products.
       </>
     ),
     keywords: ['partner', 'partnership', 'organize', 'championship', 'company', 'cooperation', 'prize pool', 'become partner', 'how to become partner', 'host', 'run competition'],
@@ -1421,7 +1421,7 @@ export function Assistant() {
                         fontFamily: 'Inter, sans-serif',
                       }}
                     >
-                      Привет! I'm Kai Assistant.
+                      Привет! I&apos;m Kai Assistant.
                     </p>
                     <p 
                       className="text-xs"

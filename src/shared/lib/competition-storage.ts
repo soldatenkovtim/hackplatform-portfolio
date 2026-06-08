@@ -11,7 +11,7 @@ const COMPETITIONS_FILE = dataPath('competitions.json')
 const PARTICIPANTS_FILE = dataPath('competition-participants.json')
 const USER_PROGRESS_FILE = dataPath('user-competition-progress.json')
 const PROFILES_FILE = dataPath('profiles.json')
-/** Метка о намеренном удалении seed-competitions «Ручной и Алго трейдинг». */
+/** Tombstone flag when the featured manual-algo seed was intentionally deleted in admin. */
 const MANUAL_ALGO_TOMBSTONE_FILE = dataPath('manual-algo-deleted.flag')
 
 const isFsAvailable =
@@ -95,7 +95,7 @@ export function loadCompetitions(): Competition[] {
 
 let inMemoryManualAlgoDeleted = false
 
-/** Был ли seed-шаблон «Ручной и Алго трейдинг» намеренно удалён через админку. */
+/** Whether the featured manual-algo seed was intentionally deleted via admin. */
 export function isManualAlgoDeleted(): boolean {
   if (!isFsAvailable) return inMemoryManualAlgoDeleted
   try {
@@ -118,17 +118,40 @@ export function markManualAlgoDeleted(): void {
 }
 
 /**
- * Один раз дописывает шаблон «Ручной и Алго трейдинг» в JSON, чтобы он был в админке (не runtime-мок на GET).
- * Если шаблон был удалён администратором, повторно не восстанавливаем.
+ * Ensures the featured manual-algo template exists in JSON storage and keeps
+ * demo copy in sync with `manualAlgoTradingSeed`.
  */
 export function ensureManualAlgoInStorage(): Competition[] {
   const list = loadCompetitions()
-  if (list.some((c) => c.id === MANUAL_ALGO_TRADING_ID)) {
+  const index = list.findIndex((c) => c.id === MANUAL_ALGO_TRADING_ID)
+
+  if (index >= 0) {
+    const existing = list[index]
+    const synced: Competition = {
+      ...manualAlgoTradingSeed,
+      ...existing,
+      title: manualAlgoTradingSeed.title,
+      shortDescription: manualAlgoTradingSeed.shortDescription,
+      description: manualAlgoTradingSeed.description,
+      organizer: manualAlgoTradingSeed.organizer,
+      prize: manualAlgoTradingSeed.prize,
+      tags: manualAlgoTradingSeed.tags,
+      registrationCriteria: manualAlgoTradingSeed.registrationCriteria,
+      rulesSections: manualAlgoTradingSeed.rulesSections,
+    }
+    if (JSON.stringify(existing) !== JSON.stringify(synced)) {
+      const next = [...list]
+      next[index] = synced
+      saveCompetitions(next)
+      return next
+    }
     return list
   }
+
   if (isManualAlgoDeleted()) {
     return list
   }
+
   const next = [manualAlgoTradingSeed, ...list]
   saveCompetitions(next)
   return next

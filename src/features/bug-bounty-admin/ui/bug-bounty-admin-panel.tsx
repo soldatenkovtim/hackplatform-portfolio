@@ -1567,7 +1567,7 @@ function ParticipantsSection({
       ) : participants.length === 0 ? (
         <p className="text-sm text-zinc-500">No one has registered yet.</p>
       ) : filteredSorted.length === 0 ? (
-        <p className="text-sm text-zinc-500">No matches for query "{search.trim()}».</p>
+        <p className="text-sm text-zinc-500">No matches for query &quot;{search.trim()}&quot;.</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-zinc-800">
           <table className="w-full min-w-[980px] border-collapse text-left text-sm text-zinc-200">

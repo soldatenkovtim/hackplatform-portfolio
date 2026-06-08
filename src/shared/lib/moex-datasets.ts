@@ -1,5 +1,5 @@
 import { Dataset } from '@/entities/dataset'
-import { acme-exchangeSampleData, acme-exchangeApiExamples } from './acme-exchange-api'
+import { acmeExchangeSampleData, acmeExchangeApiExamples } from './moex-api'
 
 /**
  * Реальные датасеты из Acme Exchange Algopack
@@ -14,7 +14,7 @@ import { acme-exchangeSampleData, acme-exchangeApiExamples } from './acme-exchan
  * - Open Interest: открытый интерес для фьючерсов
  */
 
-export const acme-exchangeDatasets: Dataset[] = [
+export const acmeExchangeDatasets: Dataset[] = [
   {
     id: 'acme-exchange-candles-1min',
     datasetTag: 'acme-exchange-candles-1min',
@@ -36,7 +36,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/candles.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.candles,
+    sampleData: acmeExchangeSampleData.candles,
     timeframe: '1min',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN', 'MGNT', 'SNGS'],
     historyFrom: '2020-01-01',
@@ -65,7 +65,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/candles.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.candles,
+    sampleData: acmeExchangeSampleData.candles,
     timeframe: '1hour',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN', 'MGNT', 'SNGS'],
     historyFrom: '2020-01-01',
@@ -94,7 +94,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/candles.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.candles,
+    sampleData: acmeExchangeSampleData.candles,
     timeframe: '1day',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN', 'MGNT', 'SNGS'],
     historyFrom: '2010-01-01',
@@ -123,7 +123,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/orderbook.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.orderbook,
+    sampleData: acmeExchangeSampleData.orderbook,
     timeframe: 'real-time',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN', 'MGNT', 'SNGS'],
     historyFrom: '2020-01-01',
@@ -152,7 +152,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/datashop/algopack/eq/tradestats.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.superCandles,
+    sampleData: acmeExchangeSampleData.superCandles,
     timeframe: '1min',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN', 'MGNT', 'SNGS'],
     historyFrom: '2021-01-01',
@@ -181,7 +181,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/stock/markets/shares/boardgroups/TQBR/securities/{ticker}/trades.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.trades,
+    sampleData: acmeExchangeSampleData.trades,
     timeframe: 'real-time',
     instruments: ['SBER', 'GAZP', 'LKOH', 'YNDX', 'GMKN', 'NVTK', 'TATN', 'ROSN'],
     historyFrom: '2020-01-01',
@@ -210,7 +210,7 @@ export const acme-exchangeDatasets: Dataset[] = [
     source: 'acme-exchange',
     apiEndpoint: 'https://apim.acme-exchange.com/iss/engines/futures/markets/forts/securities/{ticker}/openinterest.json',
     apiKeyRequired: true,
-    sampleData: acme-exchangeSampleData.openInterest,
+    sampleData: acmeExchangeSampleData.openInterest,
     timeframe: '1day',
     instruments: ['SI-3.24', 'RI-3.24', 'BR-3.24', 'GOLD-3.24'],
     historyFrom: '2015-01-01',

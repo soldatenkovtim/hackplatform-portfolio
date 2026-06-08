@@ -1056,7 +1056,7 @@ const INFO_CONTENT: Record<string, {
       text: 'Acme Capital invests in algorithmic trading, provides developer APIs, and supports innovative fintech projects.',
     },
   },
-  nordic-markets: {
+  'nordic-markets': {
     description: (
       <>
         Nordic Markets is a professional service
@@ -1153,7 +1153,7 @@ const INFO_CONTENT: Record<string, {
 const GLOW_SRC: Record<string, string> = {
   finam: '/partners/finam/info-glow.png',
   'finam-x': '/partners/finam-x/info-glow.svg',
-  nordic-markets: '/partners/nordic-markets/info-glow.svg',
+  'nordic-markets': '/partners/nordic-markets/info-glow.svg',
 }
 
 function InfoBlock({ partner, partnerId }: { partner: ReturnType<typeof getPartnerById> & {}; partnerId: string }) {

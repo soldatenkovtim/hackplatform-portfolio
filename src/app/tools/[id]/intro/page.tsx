@@ -269,7 +269,7 @@ export default function CourseIntroPage() {
                 margin: 0,
               }}
             >
-              What's in the course
+              What&apos;s in the course
             </h2>
           </div>
 

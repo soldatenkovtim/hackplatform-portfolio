@@ -287,7 +287,7 @@ export function AdminPartnerVacanciesTab() {
         <p className="text-sm text-zinc-500">Loading…</p>
       ) : rows.length === 0 ? (
         <p className="text-sm text-zinc-500">
-          No jobs in DB. Create the first via "+ Job".
+          No jobs in DB. Create the first via &quot;+ Job&quot;.
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-zinc-800">

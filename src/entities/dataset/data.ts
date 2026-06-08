@@ -1,11 +1,11 @@
 import { Dataset } from './types'
-import { acme-exchangeDatasets } from '@/shared/lib/acme-exchange-datasets'
+import { acmeExchangeDatasets } from '@/shared/lib/moex-datasets'
 
 /**
  * Получить все датасеты (только Acme Exchange)
  */
 export function getAllDatasets(): Dataset[] {
-  return acme-exchangeDatasets
+  return acmeExchangeDatasets
 }
 
 /**

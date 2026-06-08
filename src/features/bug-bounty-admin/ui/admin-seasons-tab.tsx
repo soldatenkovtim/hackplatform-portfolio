@@ -689,8 +689,8 @@ export function AdminSeasonsTab({ productId, productSlug, canManage }: Props) {
             <div className="rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-100">
               Season currently has {confirmPayload.currentParticipantsCount} participants
               and {confirmPayload.currentReportsCount} reports. After the change the product
-              will temporarily have no active season — users will see "no active
-              season". If you plan a break between seasons, create the next season first
+              will temporarily have no active season — users will see &quot;no active
+              season&quot;. If you plan a break between seasons, create the next season first
               with contiguous dates.
             </div>
           ) : null}

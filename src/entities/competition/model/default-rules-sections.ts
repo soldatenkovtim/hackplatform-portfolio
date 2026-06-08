@@ -1,28 +1,28 @@
 import type { CompetitionRuleSection } from '../types'
 
-/** Стартовый набор правил (можно менять в админке). */
+/** Default rules template (editable in admin). */
 export const DEFAULT_TRADING_RULES_SECTIONS: CompetitionRuleSection[] = [
   {
-    title: '1. Участники',
-    body: 'Все пользователи, прошедшие регистрацию в рамках соревнования.',
+    title: '1. Participants',
+    body: 'All users who complete registration for the competition.',
   },
   {
-    title: '2. Формат соревнования',
+    title: '2. Competition format',
     body:
-      'Участники торгуют на российских и американских рынках в рамках регламента организатора. Результаты (profit/loss) вносятся организатором по данным торгового терминала.',
+      'Participants trade on Russian and US markets under the organizer rules. Results (profit/loss) are entered by the organizer based on trading terminal data.',
   },
   {
-    title: '3. Система оценки',
+    title: '3. Scoring',
     body:
-      'Место в рейтинге определяется по profit/loss за период турнира. Организаторы вправе скорректировать значение с обоснованием.',
+      'Leaderboard placement is determined by profit/loss over the tournament period. Organizers may adjust values with justification.',
   },
   {
-    title: '4. Призовой фонд',
-    body: 'Призы и количество победителей указаны на странице соревнования.',
+    title: '4. Prize pool',
+    body: 'Prizes and the number of winners are listed on the competition page.',
   },
   {
-    title: '5. Сроки и решения организаторов',
+    title: '5. Timeline and organizer decisions',
     body:
-      'Сроки проведения указаны на странице соревнования. Решения организаторов окончательны и обжалованию не подлежат.',
+      'Dates are listed on the competition page. Organizer decisions are final.',
   },
 ]

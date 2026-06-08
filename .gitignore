@@ -42,6 +42,7 @@ next-env.d.ts
 /prisma/prisma/
 /prisma/dev.db
 /prisma/*.db
+/prisma/*.db-journal
 !prisma/migrations/**
 
 # Coolify may still use path Desktop/algoaccel — only a symlink to repo root is tracked there.

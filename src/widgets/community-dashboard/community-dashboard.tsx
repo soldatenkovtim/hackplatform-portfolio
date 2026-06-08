@@ -48,10 +48,10 @@ export function CommunityDashboard() {
     <div className={`${prefix}-empty`}>
       <p className={`${prefix}-empty-text`}>
         {cards === null && !loadError
-          ? 'Загрузка программ…'
+          ? 'Loading programs…'
           : loadError
-            ? 'Не удалось загрузить программы'
-            : 'Активных программ пока нет'}
+            ? 'Failed to load programs'
+            : 'No active programs yet'}
       </p>
     </div>
   )
@@ -66,7 +66,7 @@ export function CommunityDashboard() {
 
         <div className="mob-dashboard-content">
           <h2 className={`mob-dashboard-title ${interTight.className}`}>
-            Активная охота за багами
+            Active bug hunting
           </h2>
 
           {showEmpty ? (
@@ -85,7 +85,7 @@ export function CommunityDashboard() {
                 ))}
               </div>
               {activeCards.length > 1 && (
-                <div className="mob-dashboard-dots" aria-label="Слайдер навигация">
+                <div className="mob-dashboard-dots" aria-label="Slider navigation">
                   {activeCards.map((_, i) => (
                     <span
                       key={i}
@@ -241,7 +241,7 @@ export function CommunityDashboard() {
         <div className="desk-content-area">
           <div className="desk-cards-container">
             <h2 className={`desk-cards-title ${interTight.className}`}>
-              Активная охота за багами
+              Active bug hunting
             </h2>
 
             {showEmpty ? (

@@ -1,18 +1,24 @@
-# DDD Архитектура платформы для хакатонов/соревнований
+# HackPlatform — AI agent product rules
 
-## Описание продукта
-Platform for online hackathons, data analysis competitions, and ML projects в стиле Collab.HackPlatform и Kaggle.
+## Concept
 
-Подробное описание продукта см. в [PRD](./prd-hackathon-platform.md).
+HackPlatform is a **demo portfolio** of a data/ML competition and bug bounty platform. Fictional branding only (`demo.hackplatform.dev`).
 
-## Технический стек
-- **Backend**: FastAPI, SQLAlchemy, Alembic, Celery, Celery Beat, Redis, PostgreSQL
-- **Frontend**: Next.js
-- **Авторизация**: NextAuth.js (credentials)
-- **Real-time**: WebSockets
+## Stack
 
-## Структура репозитория (актуально)
+- Frontend: Next.js 14 App Router, TypeScript, Tailwind, FSD
+- Backend: FastAPI + SQLAlchemy (optional for full stack demo)
+- DB: Prisma + SQLite/PostgreSQL
 
-- **Frontend** живёт в **`src/` в корне** репозитория (рядом с `package.json`). Дубликата приложения в `Desktop/hackplatform/` больше нет; при необходимости там только симлинк на корень для деплоя.
-- **Backend** — каталог **`backend/`** в корне.
-- Правки и коммиты делать из **корня клона**; локальный запуск: `./update.sh` или `npm run dev` из корня.
+## Visual system
+
+- Primary blue: `#0052FF`
+- Fonts: Inter, Inter Tight
+- Minimal layout with soft gradients
+
+## Agent rules
+
+1. Edit only under `src/`, `public/`, `backend/` from repo root
+2. Minimal diffs; match existing patterns
+3. No real company domains or personal emails
+4. User-facing copy in English

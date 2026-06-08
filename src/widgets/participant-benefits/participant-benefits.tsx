@@ -86,7 +86,7 @@ export function ParticipantBenefits() {
             <h2
               className={`participant-benefits__title participant-benefits__title--section ${interTight.className}`}
             >
-              What's in it for you?
+              What&apos;s in it for you?
             </h2>
             <div className="participant-benefits__header">
               <p className="participant-benefits__intro participant-benefits__intro--mobile">

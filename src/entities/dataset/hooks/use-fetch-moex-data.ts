@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react'
-import { fetchMoexData, MoexDataRequest, MoexDataResponse } from '@/shared/lib/acme-exchange-data-service'
+import { fetchMoexData, MoexDataRequest, MoexDataResponse } from '@/shared/lib/moex-data-service'
 
 export interface UseFetchMoexDataReturn {
   data: MoexDataResponse | null

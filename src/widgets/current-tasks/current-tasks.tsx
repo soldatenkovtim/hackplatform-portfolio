@@ -63,13 +63,13 @@ export function CurrentTasks() {
 
       <div className="current-tasks__inner">
         <h2 className={`current-tasks__title ${interTight.className}`}>
-          Competitions и задачи
+          Competitions &amp; challenges
         </h2>
 
         <p className="current-tasks__subtitle">
-          Присоединяйтесь к решению реальных разных задач и соревнуйтесь
+          Join real-world challenges and compete
           <br />
-          с лучшими специалистами
+          with top specialists
         </p>
 
         {/* Мобилка — макет Figma 2275:7074 */}
@@ -97,7 +97,7 @@ export function CurrentTasks() {
 
               <Link href={competitionHref} className="current-tasks__cta-link">
                 <span className="current-tasks__cta-btn current-tasks__cta-btn--gradient">
-                  Посмотреть
+                  View details
                 </span>
               </Link>
             </>
@@ -119,7 +119,7 @@ export function CurrentTasks() {
 
           <div className="current-tasks__cta">
             <Link href="/competitions" className="current-tasks__cta-all" style={partnerSolidCtaStyle}>
-              Посмотреть все задачи
+              View all challenges
             </Link>
           </div>
         </div>

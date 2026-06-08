@@ -32,7 +32,7 @@ import {
 } from 'lucide-react'
 import Image from 'next/image'
 import { KaggleDataFetcher } from '@/widgets/kaggle-data-fetcher/kaggle-data-fetcher'
-import { MoexDataPreview } from '@/widgets/acme-exchange-data-preview/acme-exchange-data-preview'
+import { MoexDataPreview } from '@/widgets/moex-data-preview/moex-data-preview'
 
 const interTight = Inter_Tight({ subsets: ['latin', 'cyrillic'] })
 

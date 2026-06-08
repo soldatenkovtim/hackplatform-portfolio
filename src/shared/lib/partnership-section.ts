@@ -1,4 +1,4 @@
-export const PARTNERSHIP_SECTION_ID = 'sotrudnichestvo'
+export const PARTNERSHIP_SECTION_ID = 'partnership'
 
 export function scrollToPartnershipSection() {
   const section = document.getElementById(PARTNERSHIP_SECTION_ID)

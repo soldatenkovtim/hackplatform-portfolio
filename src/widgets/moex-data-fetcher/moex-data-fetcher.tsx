@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Button, Input, Card } from '@/shared/ui'
-import { useFetchMoexData } from '@/entities/dataset/hooks/use-fetch-acme-exchange-data'
+import { useFetchMoexData } from '@/entities/dataset/hooks/use-fetch-moex-data'
 import { getDatasetById } from '@/entities/dataset'
 import { Download, Loader2, AlertCircle, CheckCircle2, Copy, Check } from 'lucide-react'
 

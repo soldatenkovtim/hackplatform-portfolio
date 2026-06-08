@@ -23,11 +23,10 @@ export function getDaysRemaining(endDate: string): string {
   const diff = end.getTime() - now.getTime()
   const days = Math.ceil(diff / (1000 * 60 * 60 * 24))
 
-  if (days < 0) return 'Завершено'
-  if (days === 0) return 'Последний день'
-  if (days === 1) return '1 день осталось'
-  if (days < 5) return `${days} дня осталось`
-  return `${days} дней осталось`
+  if (days < 0) return 'Completed'
+  if (days === 0) return 'Last day'
+  if (days === 1) return '1 day left'
+  return `${days} days left`
 }
 
 export function isCompetitionVisible(competition: {

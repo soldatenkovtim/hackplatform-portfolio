@@ -20,6 +20,6 @@ export async function GET() {
     })
   } catch (e) {
     console.error('[bug-bounty/catalog]', e)
-    return NextResponse.json({ error: 'Не удалось загрузить программы' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to load programs' }, { status: 500 })
   }
 }

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Inter_Tight } from '@/shared/lib/app-fonts'
 import { submitPartnershipApplication } from '@/shared/lib/partnership-application-api'
+import { PARTNERSHIP_SECTION_ID } from '@/shared/lib/partnership-section'
 import { validatePhone } from '@/shared/lib/validation'
 import { SuccessModal } from '@/shared/ui/success-modal/success-modal'
 import { Check } from 'lucide-react'
@@ -25,9 +26,9 @@ type PartnershipFormProps = {
 }
 
 const REQUIRED_FIELD_ERRORS = {
-  fullName: 'Имя и фамилия обязательны для заполнения',
-  email: 'E-mail обязателен для заполнения',
-  company: 'Компания обязательна для заполнения',
+  fullName: 'Full name is required',
+  email: 'Email is required',
+  company: 'Company is required',
 } as const
 
 export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
@@ -89,7 +90,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
   const handlePhoneBlur = () => {
     setFocusedField(null)
     if (!formData.phone.trim()) {
-      setPhoneError('Телефон обязателен для заполнения')
+      setPhoneError('Phone number is required')
       return
     }
     const result = validatePhone(formData.phone.trim())
@@ -140,7 +141,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
       alert(
         error instanceof Error
           ? error.message
-          : 'Не удалось отправить заявку. Попробуйте позже.',
+          : 'Could not submit your request. Please try again later.',
       )
     } finally {
       setIsSubmitting(false)
@@ -174,16 +175,16 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
     focusedField === field || hasValue
 
   return (
-    <section id="sotrudnichestvo" className="partnership-section" aria-label="Сотрудничество">
+    <section id={PARTNERSHIP_SECTION_ID} className="partnership-section" aria-label="Partnership">
       <SuccessModal isOpen={submitSuccess} onClose={handleCloseSuccessModal} />
 
       <div className="partnership-container">
         <div className="partnership-content">
           <div className="text-block">
             <div className="text-block-glow" aria-hidden />
-            <h2 className={`partnership-title ${interTight.className}`}>Сотрудничество</h2>
+            <h2 className={`partnership-title ${interTight.className}`}>Partnership</h2>
             <p className="partnership-description">
-              Заполните форму, и мы обсудим варианты сотрудничества
+              Fill out the form and we will discuss partnership options
             </p>
           </div>
 
@@ -197,7 +198,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
                     className={`input-label ${focusedField === 'fullName' || fullNameError ? 'input-label--accent' : ''}`}
                     htmlFor="pf-fullName"
                   >
-                    Имя и Фамилия*
+                    Full name*
                   </label>
                   <input
                     id="pf-fullName"
@@ -255,7 +256,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
                     className={`input-label ${focusedField === 'phone' || phoneError ? 'input-label--accent' : ''}`}
                     htmlFor="pf-phone"
                   >
-                    Телефон*
+                    Phone*
                   </label>
                   <input
                     id="pf-phone"
@@ -285,7 +286,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
                     className={`input-label ${focusedField === 'company' || companyError ? 'input-label--accent' : ''}`}
                     htmlFor="pf-company"
                   >
-                    Компания*
+                    Company*
                   </label>
                   <input
                     id="pf-company"
@@ -313,7 +314,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
                   className={`input-label ${focusedField === 'description' ? 'input-label--accent' : ''}`}
                   htmlFor="pf-description"
                 >
-                  Сообщение или комментарий
+                  Message or comment
                 </label>
                 <textarea
                   id="pf-description"
@@ -336,11 +337,10 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
                   {formData.agreeToTerms && <Check size={12} strokeWidth={3} />}
                 </button>
                 <span className="checkbox-text">
-                  Отправляя форму, я даю согласие
+                  By submitting this form, I consent to the
                   <br />
-                  на{' '}
                   <Link href="/consent-personal-data" className="consent-link">
-                    обработку персональных данных
+                    processing of personal data
                   </Link>
                 </span>
               </label>
@@ -351,7 +351,7 @@ export function PartnershipForm({ source = 'partners' }: PartnershipFormProps) {
               className={`submit-button ${isFormValid ? 'submit-button--active' : ''}`}
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Отправка...' : 'Присоединиться к HackPlatformу'}
+              {isSubmitting ? 'Submitting…' : 'Join HackPlatform'}
             </button>
           </form>
         </div>

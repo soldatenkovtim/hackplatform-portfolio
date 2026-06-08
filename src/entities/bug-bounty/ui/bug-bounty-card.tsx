@@ -6,8 +6,8 @@ import { formatSeasonTimingLabel } from '@/shared/lib/bug-bounty/catalog'
 import { formatNumber } from '@/shared/lib/utils'
 
 const CARD_COVER_SRC: Record<string, string> = {
-  core-platform: '/assets/bugbounty-images/core-platformcard-bugbounty.png',
-  strategy-lab: '/assets/bugbounty-images/strategy-lab-bugbounty.png',
+  'core-platform': '/assets/bugbounty-images/core-platformcard-bugbounty.png',
+  'strategy-lab': '/assets/bugbounty-images/strategy-lab-bugbounty.png',
 }
 
 const ICON_PRIZE = '/icons/prize-bugbounty.svg'
@@ -15,14 +15,8 @@ const ICON_COMPETITION = '/icons/integrations/activecompetition-bugbounty.svg'
 const ICON_PERSON = '/icons/collab/person-bugbounty.svg'
 
 function formatParticipantsLabel(count: number): string {
-  const mod10 = count % 10
-  const mod100 = count % 100
-  let word = 'участников'
-  if (mod100 < 11 || mod100 > 14) {
-    if (mod10 === 1) word = 'участник'
-    else if (mod10 >= 2 && mod10 <= 4) word = 'участника'
-  }
-  return `${formatNumber(count)} ${word}`
+  const label = count === 1 ? 'participant' : 'participants'
+  return `${formatNumber(count)} ${label}`
 }
 
 function renderFinamxSubtitleDesktop(subtitle: string) {
@@ -117,7 +111,7 @@ interface BugBountyCardProps {
 
 export function BugBountyCard({ card }: BugBountyCardProps) {
   const timingLabel = card.timingLabel ?? formatSeasonTimingLabel(card)
-  const coverSrc = CARD_COVER_SRC[card.id] ?? CARD_COVER_SRC.core-platform
+  const coverSrc = CARD_COVER_SRC[card.id] ?? CARD_COVER_SRC['core-platform']
 
   return (
     <Link href={`/bugbounty/${card.id}`} className="bb-card">
@@ -147,7 +141,7 @@ export function BugBountyCard({ card }: BugBountyCardProps) {
           </span>
           <span className="bb-card-meta-item">
             <img src={ICON_PRIZE} alt="" width={26} height={26} className="bb-card-meta-icon bb-card-meta-icon--prize" aria-hidden />
-            Приз: {card.reward}
+            Prize: {card.reward}
           </span>
         </div>
         <span className="bb-card-button">Learn more</span>

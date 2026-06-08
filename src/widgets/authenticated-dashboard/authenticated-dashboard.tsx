@@ -386,14 +386,14 @@ const MOCK_PROFILE_COMPETITION: UserCompetition = {
 }
 
 const BUG_BOUNTY_COVER_SRC: Record<string, string> = {
-  core-platform: '/assets/bugbounty-images/core-platformcard-bugbounty.png',
-  strategy-lab: '/assets/bugbounty-images/strategy-lab-bugbounty.png',
+  'core-platform': '/assets/bugbounty-images/core-platformcard-bugbounty.png',
+  'strategy-lab': '/assets/bugbounty-images/strategy-lab-bugbounty.png',
 }
 
 /** Картинки карточек багбаунти на мобилке (vertical, для профиля). */
 const BUG_BOUNTY_PROFILE_MOBILE_BG: Record<string, string> = {
-  core-platform: '/competitions/core-platformmobile.png',
-  strategy-lab: '/competitions/strategy-labmobile.png',
+  'core-platform': '/competitions/core-platformmobile.png',
+  'strategy-lab': '/competitions/strategy-labmobile.png',
 }
 
 /** Тексты карточки на профиле — Figma node 2182:60811 */
@@ -401,11 +401,11 @@ const BUG_BOUNTY_PROFILE_CARD_OVERRIDES: Record<
   string,
   { title: string; subtitle: string }
 > = {
-  core-platform: {
+  'core-platform': {
     title: 'Find bugs on HackPlatform X',
     subtitle: 'AI tool for successful trading',
   },
-  strategy-lab: {
+  'strategy-lab': {
     title: 'Find bugs on StrategyLab',
     subtitle: 'Platform for algorithmic strategies with AI support',
   },

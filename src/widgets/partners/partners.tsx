@@ -94,7 +94,7 @@ export function Partners({
               Become a partner
             </PartnershipScrollButton>
           ) : (
-            <Link href="/partners#sotrudnichestvo" className="partners__cta" style={partnerSolidCtaStyle}>
+            <Link href="/partners#partnership" className="partners__cta" style={partnerSolidCtaStyle}>
               Become a partner
             </Link>
           ))}
