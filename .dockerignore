@@ -1,0 +1,31 @@
+# Coolify / Docker build context — keep image small, avoid OOM during next build
+.git
+.github
+.next
+node_modules
+npm-debug.log*
+
+# Local / runtime data
+.env
+.env.*
+prisma/dev.db
+prisma/*.db
+prisma/prisma
+.data
+public/uploads
+
+# Python backend (not used by Next.js image)
+backend
+**/__pycache__
+**/.venv
+**/.pytest_cache
+
+# Docs & dev noise (not needed to build)
+**/*.md
+!README.md
+.cursor
+agent-transcripts
+terminals
+
+# OS
+.DS_Store

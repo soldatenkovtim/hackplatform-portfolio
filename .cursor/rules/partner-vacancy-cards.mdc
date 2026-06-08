@@ -1,0 +1,86 @@
+---
+description: Jobs партнёров — карточка, модалка, админка, API
+globs: src/entities/partner/**/*,src/entities/vacancy/**/*,src/app/partners/**/*,src/app/api/**/partner-vacancies/**/*,src/features/bug-bounty-admin/ui/admin-partner-vacancies-tab.tsx
+alwaysApply: false
+---
+
+# Jobs партнёров — эталон, админка, API
+
+## Контекст
+
+На `/partners/[id]` у партнёра может быть **несколько вакансий**. Секция «Актуальные вакансии» видна только если в БД есть опубликованные записи (`published: true`).
+
+**Источник данных:** только `GET /api/partners/[id]/vacancies` — сортировка `sortOrder`, `createdAt`. Моковых вакансий в `mockPartners` нет.
+
+Управление вакансиями: **root-админка** `/admin/bug-bounty` → вкладка **«Jobs партнёров»** (`section=partner_vacancies`). Отклики кандидатов — отдельная вкладка **«Отклики»** (`vacancy_applications`).
+
+## Канонический код
+
+| Что | Путь |
+|-----|------|
+| Карточки на сайте | `src/entities/partner/ui/partner-vacancies.tsx` → `PartnerVacancies` |
+| Тип `Vacancy` | `src/entities/partner/types.ts` |
+| БД ↔ UI | `src/entities/partner/lib/partner-vacancy-db.ts` |
+| Список партнёров (slug) | `PARTNER_SLUGS` в `src/entities/partner/data.ts` |
+| Страница партнёра | `src/app/partners/[id]/page.tsx` |
+| Публичный API | `src/app/api/partners/[id]/vacancies/route.ts` |
+| Админ API | `src/app/api/admin/partner-vacancies/` (+ `[id]`) |
+| Админ UI | `src/features/bug-bounty-admin/ui/admin-partner-vacancies-tab.tsx` |
+| Модалка «Learn more» | `src/entities/vacancy/ui/vacancy-detail-modal.tsx` |
+| Отклики (кандидаты) | `VacancyApplication` → вкладка «Отклики» |
+
+## Prisma: `PartnerVacancy`
+
+- `partnerId` — slug партнёра (`nordic-markets`, `finam`, `finam-x`, `acme-exchange`)
+- `slug` — стабильный id вакансии для `VacancyApplication.vacancyId` (уникален в паре с `partnerId`)
+- `published`, `sortOrder`
+- Текстовые списки: `requirements`, `responsibilities`, `conditions`, `tags` — JSON `string[]`
+- `category`, `categoryVariant` (`purple` \| `blue` \| `yellow` \| `green`)
+- `employmentType`: `full-time` \| `part-time` \| `contract` \| `remote`
+
+Миграция + seed Viking: `prisma/migrations/20260603120000_partner_vacancies/`
+
+## Поля формы админки (= карточка + модалка)
+
+**Карточка (Figma `2182-61699`):**
+- `title`, `description`
+- `category`, `categoryVariant`
+- `location`, `employmentType`
+- `requirements[]` — блок «Требования» на карточке
+
+**Модалка (Figma `2182-61410`):**
+- `responsibilities[]`, `conditions[]`
+- Кнопка «Откликнуться» слева (`vacancy-detail-modal` → `ActionButtons`)
+
+**Отклик:** `POST /api/vacancy-applications`, `sourceType: partner`, `sourceId` = partnerId, `vacancyId` = **slug**.
+
+## Визуал карточки (не менять без Figma)
+
+- Фон карточки: `#141414`, radius `8px`, padding `30px 30px 48px`
+- Бейдж: `category-badge.ts`
+- Заголовок: Inter 28/32 `#FFF`
+- Описание: Inter 17/24 `rgba(255,255,255,0.56)`
+- Мета: иконки **белые** `#FFFFFF`, текст `#6F6F7C`
+- Требования: фон `#1e1e1f`; галочки **белые**
+- Кнопка «Learn more»: `#242127`, текст `#EBEBF2`
+
+## Раскладка
+
+- **1 вакансия:** `centered`, `maxWidth: 556px`
+- **2+:** сетка `grid-cols-1 lg:grid-cols-2`, `gap: 18px`, `max-width: 1130px`
+
+```tsx
+<PartnerVacancies
+  vacancies={displayVacancies}
+  centered={displayVacancies.length === 1}
+  partnerName={partner.name}
+  partnerId={partner.id}
+/>
+```
+
+## Правила для агентов
+
+1. Не дублировать стили карточки — расширять `PartnerVacancies` / общие токены.
+2. Превью в админке — только `PartnerVacancies` (уже в форме).
+3. Новые поля — схема Prisma + `partner-vacancy-db.ts` + форма админки + при необходимости карточка/модалка.
+4. Не путать с откликами: создание вакансии ≠ просмотр `VacancyApplication`.

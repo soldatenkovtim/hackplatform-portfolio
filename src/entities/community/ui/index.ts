@@ -1,0 +1,5 @@
+export { TopicVotes } from './topic-votes'
+export { CommentsSection } from './comments-section'
+export { CommentItem } from './comment-item'
+export { CommentForm } from './comment-form'
+export { CreateTopicModal } from './create-topic-modal'

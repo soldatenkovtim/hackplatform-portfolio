@@ -1,0 +1,1 @@
+# HackPlatform Backend Application

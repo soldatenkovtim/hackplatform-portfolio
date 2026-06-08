@@ -1,0 +1,23 @@
+# Database
+DATABASE_URL=postgresql+asyncpg://hackplatform:hackplatform_dev@localhost:5432/hackplatform_db
+SYNC_DATABASE_URL=postgresql://hackplatform:hackplatform_dev@localhost:5432/hackplatform_db
+
+# Redis
+REDIS_URL=redis://localhost:6379/0
+
+# Celery
+CELERY_BROKER_URL=redis://localhost:6379/0
+CELERY_RESULT_BACKEND=redis://localhost:6379/0
+
+# Security
+SECRET_KEY=your-secret-key-change-in-production
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+
+# Application
+ENVIRONMENT=development
+DEBUG=True
+API_V1_PREFIX=/api/v1
+
+# CORS
+CORS_ORIGINS=http://localhost:3000,http://localhost:3001

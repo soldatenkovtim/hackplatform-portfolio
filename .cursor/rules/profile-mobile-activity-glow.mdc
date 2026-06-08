@@ -1,0 +1,60 @@
+---
+description: Мобильное свечение фона за карточками активности в профиле
+globs: src/widgets/authenticated-dashboard/**/*,src/features/profile/**/*
+alwaysApply: false
+---
+
+# Profile — mobile glow за карточками активности
+
+## Контекст
+
+В блоке «Соревнование / Багбаунти» профиля (`AuthenticatedDashboard`) за каждой **мобильной** карточкой активности — мягкое фиолетовое свечение по Figma (`3050:8128`).
+
+**Только mobile.** На `md+` свечение не показываем — там отдельные desktop glow (`PROFILE_GLOW_LEFT` / `PROFILE_GLOW_RIGHT`).
+
+## Канонический код
+
+| Что | Путь |
+|-----|------|
+| Компонент-обёртка | `src/features/profile/ui/profile-mobile-activity-glow.tsx` → `ProfileMobileActivityGlow` |
+| SVG-ассет | `public/competitions/profile-mobile-activity-glow.svg` |
+| Секция профиля | `src/widgets/authenticated-dashboard/authenticated-dashboard.tsx` |
+
+## Когда добавлять
+
+При появлении **нового типа события/активности** в профиле (новая карточка в табах «Соревнование» или «Багбаунти», новый список в той же секции) — **обязательно** оборачивай mobile-блок в `ProfileMobileActivityGlow`.
+
+## Как использовать
+
+```tsx
+import { ProfileMobileActivityGlow } from '@/features/profile/ui/profile-mobile-activity-glow'
+
+{items.map((item) => (
+  <div key={item.id} className="flex flex-col w-full">
+    <ProfileMobileActivityGlow>
+      {/* mobile card — без md:hidden на корне, обёртка уже скрыта на desktop */}
+      <div className="relative w-full overflow-hidden rounded-lg ...">...</div>
+
+      {/* опционально: credentials / доп. поля под карточкой */}
+      {showCredentials && <div className="mt-3 w-full">...</div>}
+    </ProfileMobileActivityGlow>
+
+    {/* desktop card — hidden md:block, вне ProfileMobileActivityGlow */}
+    <div className="hidden md:block">...</div>
+  </div>
+))}
+```
+
+## Параметры Figma (не менять произвольно)
+
+- Контейнер glow: `594×243`, центр `left: calc(50% + 20px)`, `top: calc(50% + 28.5px)`, `-translate-x/y-1/2`
+- Blur bleed: `inset: -65.84% -26.94%` на внутреннем div
+- Контент: `max-w-[336px]`, `py-[30px]`
+- Ассет — **горизонтальный** SVG из Figma, не вертикальный PNG
+
+## Чего не делать
+
+- Не дублировать glow inline — только через `ProfileMobileActivityGlow`
+- Не ставить glow на уровень всей секции (получаются полосы между карточками)
+- Не использовать `mix-blend-mode`, `scale` или `background-size: cover` на вертикальном PNG
+- Не показывать этот glow на desktop

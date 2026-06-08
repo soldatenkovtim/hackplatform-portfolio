@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local data storage
+/.data
+
+# accidental nested copy / local sqlite artifacts
+/prisma/prisma/
+/prisma/dev.db
+/prisma/*.db
+!prisma/migrations/**
+
+# Coolify may still use path Desktop/algoaccel — only a symlink to repo root is tracked there.
+# Ignore anything else accidentally placed under Desktop/
+/Desktop/*
+!/Desktop/algoaccel
+
+# uploaded files
+/public/uploads
+
+# backup of original (pre-optimization) images — см. scripts/optimize-images.mjs
+/.image-backup
+
+# backend database
+/backend/algoaccel.db
+/backend/*.db
+
+/src/generated/prisma

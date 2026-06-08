@@ -1,0 +1,30 @@
+---
+description: Repo layout and where to edit code (root src/, backend/)
+alwaysApply: true
+---
+
+# HackPlatform — code layout
+
+## Source of truth
+
+- **Frontend (Next.js):** `src/` at repo root — pages, API routes, `widgets/`, `entities/`, `shared/`.
+- **Root:** `package.json`, `next.config.js`, `tailwind.config.ts`, `public/`, `prisma/`.
+- **Backend (FastAPI):** `backend/`.
+
+Always edit files under `src/`, `public/`, `backend/` from the repository root. Do not create nested duplicate app trees.
+
+## Local dev
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Optional backend: `cd backend && cp .env.example .env && ./run.sh`
+
+## Agent guidelines
+
+- Follow Feature-Sliced Design layers (`app` → `widgets` → `features` → `entities` → `shared`).
+- Minimal diffs; match existing naming and Tailwind patterns.
+- Do not add employer-specific domains or real personal emails to this demo repo.

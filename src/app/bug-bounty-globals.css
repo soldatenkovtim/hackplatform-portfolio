@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'TT Hoves Pro Trial';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/tt-hoves-pro-trial-medium.woff2') format('woff2');
+}
+
+:root {
+  --Background-BG-bgMain: #040405;
+  --radius: 0.65rem;
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --ring: oklch(0.527 0.154 150.069);
+  --primary: oklch(0.696 0.17 162.48);
+  --primary-foreground: oklch(0.393 0.095 152.535);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --input: oklch(1 0 0 / 15%);
+  --gradients-text-small-start: #fdb938;
+  --gradients-text-small-end: #ed6b51;
+  --gradients-text-large-start: #fdb938;
+  --gradients-text-large-middle1: #de6d4b;
+  --gradients-text-large-end: #a55aff;
+  --Marketing-Gradient-Text-Large: linear-gradient(
+    90deg,
+    var(--gradients-text-large-start, #fdb938) 6.62%,
+    var(--gradients-text-large-middle1, #de6d4b) 53.31%,
+    var(--gradients-text-large-end, #a55aff) 100%
+  );
+}
+
+.bb-route-root {
+  --Background-BG-bgMain: #040405;
+  --bb-auth-btn: linear-gradient(
+    305deg,
+    #feda3b -2.67%,
+    #ef5541 38.9%,
+    #801fdb 77.17%,
+    #7e2a89 98.46%
+  );
+  --bb-auth-btn-text: #ffffff;
+  --bb-auth-gradient: var(--bb-auth-btn);
+  --bb-auth-bar-bg-sm: var(--bb-auth-btn);
+  --bb-auth-bar-bg-md: var(--bb-auth-btn);
+  accent-color: var(--Brand-Base, #8a7cf8);
+  background-color: var(--Background-BG-bgMain, #040405);
+  color: #fff;
+}
+
+/* CTA продукта (фиолетовый HackPlatform X / зелёный StrategyLab) */
+.bb-route-root .bb-btn-gradient {
+  background: var(--bb-btn) !important;
+  color: var(--bb-btn-text, #fff) !important;
+}
+
+/* CTA auth — градиент платформы, не меняется по продукту */
+.bb-route-root .bb-auth-btn-gradient {
+  background: var(--bb-auth-btn) !important;
+  color: var(--bb-auth-btn-text, #fff) !important;
+}
+
+/* Auth inputs (md+): градиент только в border-box (2px), заливка — padding-box */
+@media (min-width: 768px) {
+  .bb-route-root {
+    /* rgba(79,79,89,0.26) поверх #000 */
+    --bb-auth-input-surface: #151517;
+  }
+
+  .bb-auth-input-shell {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius-input, 8px);
+    background:
+      linear-gradient(var(--bb-auth-input-surface), var(--bb-auth-input-surface)) padding-box,
+      linear-gradient(var(--bb-auth-input-surface), var(--bb-auth-input-surface)) border-box;
+    transition: background 0.2s ease;
+  }
+
+  .bb-auth-input-shell:focus-within {
+    background:
+      linear-gradient(var(--bb-auth-input-surface), var(--bb-auth-input-surface)) padding-box,
+      var(
+        --bb-auth-gradient,
+        linear-gradient(305deg, #feda3b -2.67%, #ef5541 38.9%, #801fdb 77.17%, #7e2a89 98.46%)
+      ) border-box;
+  }
+
+  .bb-auth-input-shell.bb-auth-input-shell--error:focus-within {
+    background:
+      linear-gradient(var(--bb-auth-input-surface), var(--bb-auth-input-surface)) padding-box,
+      linear-gradient(#ef5541, #ef5541) border-box;
+  }
+
+  .bb-auth-input-shell input.bb-auth-field-input-md {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 6px;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  .bb-auth-input-shell input.bb-auth-field-input-md:focus,
+  .bb-auth-input-shell input.bb-auth-field-input-md:focus-visible {
+    outline: none;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Регистрация: ссылки в чекбоксах — градиент платформы (как кнопка входа) */
+  .bb-route-root .bb-auth-reg-consent-link {
+    background-image: var(
+      --bb-auth-gradient,
+      linear-gradient(305deg, #feda3b -2.67%, #ef5541 38.9%, #801fdb 77.17%, #7e2a89 98.46%)
+    );
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-underline-offset: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: opacity 0.2s ease;
+  }
+
+  .bb-route-root .bb-auth-reg-consent-link:hover {
+    opacity: 0.9;
+  }
+
+}
+
+.bb-route-root ::selection {
+  background-color: color-mix(in srgb, var(--Brand-Base, #8a7cf8) 35%, transparent);
+  color: #fff;
+}
+
+.bb-route-root input::selection,
+.bb-route-root textarea::selection {
+  background-color: color-mix(in srgb, var(--Brand-Base, #8a7cf8) 35%, transparent);
+  color: #0a0a0a;
+}
+
+@media (min-width: 768px) {
+  .bb-auth-desktop-shell {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .bb-auth-desktop-shell::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Floating-label inputs for auth (desktop + mobile) */
+.bb-auth-float {
+  --bb-auth-field-bg: rgba(79, 79, 89, 0.26);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 56px;
+  border-radius: 8px;
+  background: var(--bb-auth-field-bg);
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  color-scheme: dark;
+  transition:
+    background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bb-auth-float--focus {
+  background:
+    linear-gradient(#000, #000) padding-box,
+    var(
+      --bb-auth-gradient,
+      linear-gradient(305deg, #feda3b -2.67%, #ef5541 38.9%, #801fdb 77.17%, #7e2a89 98.46%)
+    ) border-box;
+  border: 2px solid transparent;
+}
+
+.bb-auth-float--error.bb-auth-float--focus {
+  background:
+    linear-gradient(#000, #000) padding-box,
+    linear-gradient(#ef5541, #ef5541) border-box;
+}
+
+.bb-auth-float__label {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  top: 16px;
+  margin: 0;
+  color: #a4a4b2;
+  font-family: 'Inter', var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.128px;
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    top 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    line-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s ease;
+  z-index: 1;
+}
+
+.bb-auth-float--raised .bb-auth-float__label {
+  top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bb-auth-float--focus .bb-auth-float__label {
+  color: var(--Brand-Base, #8a7cf8);
+}
+
+@keyframes bb-auth-autofill-start {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bb-auth-float__input {
+  width: 100%;
+  padding: 24px 12px 8px 16px;
+  margin: 0;
+  background: transparent !important;
+  border: none;
+  color: #fff;
+  font-family: 'Inter', var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.128px;
+  outline: none;
+  box-sizing: border-box;
+  box-shadow: none !important;
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  caret-color: #fff;
+  color-scheme: dark;
+}
+
+/*
+ * Автозаполнение: не красим input отдельным слоем (иначе серый прямоугольник поверх оболочки).
+ * Фон остаётся у .bb-auth-float; у input — только цвет текста и отложенный transition.
+ */
+.bb-auth-float__input:-webkit-autofill,
+.bb-auth-float__input:-webkit-autofill:hover,
+.bb-auth-float__input:-webkit-autofill:focus,
+.bb-auth-float__input:-webkit-autofill:active {
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff;
+  background-color: transparent !important;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: none !important;
+  transition:
+    background-color 99999s ease-out 0s,
+    color 99999s ease-out 0s,
+    padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: bb-auth-autofill-start 0.001s;
+}
+
+.bb-auth-float__input:autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.bb-auth-float:has(.bb-auth-float__input:-webkit-autofill) .bb-auth-float__label,
+.bb-auth-float:has(.bb-auth-float__input:autofill) .bb-auth-float__label {
+  top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bb-auth-float:has(.bb-auth-float__input:-webkit-autofill) .bb-auth-float__input,
+.bb-auth-float:has(.bb-auth-float__input:autofill) .bb-auth-float__input {
+  padding: 24px 12px 8px 16px;
+}
+
+.bb-auth-float:not(.bb-auth-float--raised) .bb-auth-float__input {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.bb-auth-float:not(.bb-auth-float--raised):has(.bb-auth-float__input:-webkit-autofill) .bb-auth-float__input,
+.bb-auth-float:not(.bb-auth-float--raised):has(.bb-auth-float__input:autofill) .bb-auth-float__input {
+  padding: 24px 12px 8px 16px;
+}
+
+.bb-auth-float__input::placeholder {
+  color: transparent;
+}
+
+.bb-auth-float__toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.bb-auth-float__toggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bb-auth-float__toggle:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 767px) {
+  .bb-auth-yellow-mobile {
+    --Brand-Base: #feda3b !important;
+    --bb-input-underline: #feda3b !important;
+    --bb-ring-focus: rgba(254, 218, 59, 0.5) !important;
+    --bb-checkbox-border: #feda3b !important;
+    --bb-checkbox-bg: rgba(254, 218, 59, 0.2) !important;
+    --bb-link: #feda3b !important;
+    --bb-link-hover: #ffe566 !important;
+  }
+}
+
+.bottom-navigation {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+}
